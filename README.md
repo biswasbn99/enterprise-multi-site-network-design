@@ -21,7 +21,7 @@ A production-oriented enterprise network architecture and simulation designed fo
 
 ## 🎯 Project Overview
 
-Modern software organizations require isolated broadcast domains, deterministic bandwidth allocation, and encrypted wide-area communication rather than flat, unsegmented local networks. This project delivers a complete end-to-end networking blueprint covering physical/logical topology design, Variable Length Subnet Masking (VLSM), IPv6 dual-stack readiness, Site-to-Site IPsec tunnels, Remote Access SSL VPN gateways, stateful ACL firewalls, enterprise wireless segmentation, and Class-Based Weighted Fair Queuing (CBWFQ).
+Modern software organizations require isolated broadcast domains, deterministic bandwidth allocation, and encrypted wide-area communication rather than flat, unsegmented local networks. This project delivers an end-to-end enterprise networking blueprint covering physical and logical topology design, Variable Length Subnet Masking (VLSM), IPv6 dual-stack readiness, Site-to-Site IPsec VPN tunnels, Remote Access SSL VPN gateways, stateful ACL firewalls, enterprise wireless segmentation, and Class-Based Weighted Fair Queuing (CBWFQ).
 
 * **Interactive Topology Diagram:** [View on Lucidchart](https://lucid.app/lucidchart/5812536b-1e8c-47ea-b60f-5fec269e592f/edit?invitationId=inv_436c4496-539e-48d8-bd87-4c4686097a27&page=0_0#)
 
@@ -51,7 +51,8 @@ The infrastructure is engineered to satisfy the operational requirements of two 
   * **Core Layer:** High-speed, low-latency packet switching across the enterprise spine with minimal packet-inspection overhead.
   * **Distribution Layer:** Handles inter-VLAN routing, ACL policy enforcement, QoS markings, and path redundancy.
   * **Access Layer:** Connects end-user workstations and wireless access points while enforcing IEEE 802.1Q VLAN tagging and Layer 2 port security.
-* **Chattogram Branch Office (Collapsed Core/Distribution Layout):** A cost-optimized architecture combining core and distribution functions on multi-layer switching hardware while maintaining full departmental fault isolation.
+* **Chattogram Branch Office (Collapsed Core/Distribution Layout):**
+  * A cost-optimized architecture combining core and distribution functions on multi-layer switching hardware while maintaining full departmental fault isolation.
 
 ### Enterprise Hardware Inventory
 * **Edge Gateway Routers (`Cisco ISR 4331/K9`):** Deployed at Dhaka and Chattogram perimeters for WAN termination, stateful ACL filtering, and hardware-accelerated IPsec encryption.
@@ -64,37 +65,38 @@ The infrastructure is engineered to satisfy the operational requirements of two 
 ## 🌐 IP Addressing & Subnetting Plan (VLSM & IPv6)
 
 ### IPv4 VLSM Allocation (`192.168.12.0/24` Base & Data Center Block)
-Variable Length Subnet Masking (VLSM) eliminates address wastage while accommodating the 20% two-year expansion requirement:
+Variable Length Subnet Masking (VLSM) minimizes address wastage while accommodating the 20% two-year expansion requirement:
 
 | Site | Department / Segment | VLAN | Base Hosts | Required (+20%) | Subnet Mask | Usable Hosts | Assigned Network / Range |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Dhaka HQ** | Development | VLAN 20 | 50 | 60 | `/26` | 62 | `192.168.12.0/26` (`192.168.12.1 – .62`) |
-| **Dhaka HQ** | Testing (QA) | VLAN 30 | 30 | 36 | `/26` | 62 | `192.168.12.64/26` (`192.168.12.65 – .126`) |
-| **Chattogram** | Customer Support | VLAN 60 | 30 | 36 | `/26` | 62 | `192.168.12.128/26` (`192.168.12.129 – .190`) |
-| **Dhaka HQ** | Administration | VLAN 10 | 20 | 24 | `/27` | 30 | `192.168.12.192/27` (`192.168.12.193 – .222`) |
-| **Chattogram** | Sales & Marketing | VLAN 50 | 20 | 24 | `/27` | 30 | `192.168.12.224/27` (`192.168.12.225 – .254`) |
-| **Dhaka HQ** | Central Data Center | VLAN 40 | Servers | — | `/28` | 14 | `192.168.13.0/28` (`192.168.13.1 – .14`) |
-| **Chattogram** | Local Storage Array | VLAN 65 | NAS | — | `/29` | 6 | `192.168.13.16/29` (`192.168.13.17 – .22`) |
+| **Dhaka HQ** | Development | `VLAN 20` | 50 | 60 | `/26` | 62 | `192.168.12.0/26` (`192.168.12.1 – .62`) |
+| **Dhaka HQ** | Testing (QA) | `VLAN 30` | 30 | 36 | `/26` | 62 | `192.168.12.64/26` (`192.168.12.65 – .126`) |
+| **Chattogram** | Customer Support | `VLAN 60` | 30 | 36 | `/26` | 62 | `192.168.12.128/26` (`192.168.12.129 – .190`) |
+| **Dhaka HQ** | Administration | `VLAN 10` | 20 | 24 | `/27` | 30 | `192.168.12.192/27` (`192.168.12.193 – .222`) |
+| **Chattogram** | Sales & Marketing | `VLAN 50` | 20 | 24 | `/27` | 30 | `192.168.12.224/27` (`192.168.12.225 – .254`) |
+| **Dhaka HQ** | Central Data Center | `VLAN 40` | Servers | — | `/28` | 14 | `192.168.13.0/28` (`192.168.13.1 – .14`) |
+| **Chattogram** | Local Storage Array | `VLAN 65` | NAS | — | `/29` | 6 | `192.168.13.16/29` (`192.168.13.17 – .22`) |
 | **Remote** | SSL VPN Client Pool | — | 10 | 12+ | `/24` | 254 | `10.10.12.0/24` (Dynamic Pool) |
 
 ### Companion IPv6 Structural Strategy (`2001:DB8:INSPIRE::/48`)
-To ensure seamless long-term migration without structural rewrites, a dual-stack `/64` per-VLAN plan is mapped across both sites:
+To support long-term dual-stack migration without structural rewrites, a `/64` per-VLAN plan is mapped across both sites:
+
 * **Dhaka Internal Block (`2001:DB8:INSPIRE:0000::/52`):**
-  * Administration (VLAN 10): `2001:DB8:INSPIRE:0010::/64`
-  * Development (VLAN 20): `2001:DB8:INSPIRE:0020::/64`
-  * Testing (VLAN 30): `2001:DB8:INSPIRE:0030::/64`
-  * Central Data Center (VLAN 40): `2001:DB8:INSPIRE:0040::/64`
+  * Administration (`VLAN 10`): `2001:DB8:INSPIRE:0010::/64`
+  * Development (`VLAN 20`): `2001:DB8:INSPIRE:0020::/64`
+  * Testing (`VLAN 30`): `2001:DB8:INSPIRE:0030::/64`
+  * Central Data Center (`VLAN 40`): `2001:DB8:INSPIRE:0040::/64`
 * **Chattogram Internal Block (`2001:DB8:INSPIRE:1000::/52`):**
-  * Sales & Marketing (VLAN 50): `2001:DB8:INSPIRE:1050::/64`
-  * Customer Support (VLAN 60): `2001:DB8:INSPIRE:1060::/64`
-  * Local Storage Array (VLAN 65): `2001:DB8:INSPIRE:1065::/64`
+  * Sales & Marketing (`VLAN 50`): `2001:DB8:INSPIRE:1050::/64`
+  * Customer Support (`VLAN 60`): `2001:DB8:INSPIRE:1060::/64`
+  * Local Storage Array (`VLAN 65`): `2001:DB8:INSPIRE:1065::/64`
 * **Universal Guest Wireless (`VLAN 70`):** `2001:DB8:INSPIRE:7000::/64`
 
 ---
 
 ## 🔗 Inter-Office WAN & VPN Architecture
 
-After evaluating Dedicated Point-to-Point Leased Lines and MPLS against cost, scalability, and ISP redundancy criteria, **Site-to-Site IPsec VPN over Business Broadband** was selected to connect Dhaka and Chattogram.
+After evaluating Dedicated Point-to-Point Leased Lines and MPLS against cost, scalability, and ISP redundancy criteria, **Site-to-Site IPsec VPN over Business Broadband** was selected to connect Dhaka and Chattogram, paired with **Remote Access SSL VPN** for distributed developers.
 
 * **ISAKMP Phase 1 Policy:**
   * **Encryption:** AES-256
@@ -105,6 +107,8 @@ After evaluating Dedicated Point-to-Point Leased Lines and MPLS against cost, sc
 * **IPsec Phase 2 Transform Set:**
   * **Protocol & Cipher:** Encapsulating Security Payload (`esp-aes` + `esp-sha256-hmac`)
   * **Crypto ACL:** Intercepts inter-office subnet traffic between Dhaka and Chattogram and routes it exclusively through the encrypted WAN tunnel.
+* **Remote Access SSL VPN:**
+  * Terminates external developer sessions on the Dhaka perimeter router, assigning dynamic client addresses from `10.10.12.0/24` with split-tunneling and role-based access to `VLAN 40` (Central Data Center).
 
 ---
 
