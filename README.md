@@ -16,12 +16,6 @@ A production-oriented enterprise network architecture and simulation designed fo
 - [IP Addressing & Subnetting Plan (VLSM & IPv6)](#-ip-addressing--subnetting-plan-vlsm--ipv6)
 - [Inter-Office WAN & VPN Architecture](#-inter-office-wan--vpn-architecture)
 - [Security Hardening & Access Control](#-security-hardening--access-control)
-- [Wireless LAN (WLAN) Design](#-wireless-lan-wlan-design)
-- [QoS Optimization & Telemetry](#-qos-optimization--telemetry)
-- [Simulation Verification & Diagnostic Tests](#-simulation-verification--diagnostic-tests)
-- [Engineering Knowledge Profile (KPA) Mapping](#-engineering-knowledge-profile-kpa-mapping)
-- [Repository Structure](#-repository-structure)
-- [Author & Academic Information](#-author--academic-information)
 
 ---
 
